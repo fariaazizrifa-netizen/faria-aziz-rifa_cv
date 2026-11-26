@@ -30,6 +30,10 @@
  */
 
 @theme inline {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --color-maroon-deep: var(--maroon-deep);
+  --color-gold: var(--gold);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -73,21 +77,23 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
+  --radius: 0.75rem;
+  --background: oklch(0.975 0.012 75);
+  --foreground: oklch(0.24 0.03 20);
+  --card: oklch(0.99 0.008 75);
+  --card-foreground: oklch(0.24 0.03 20);
+  --popover: oklch(0.99 0.008 75);
+  --popover-foreground: oklch(0.24 0.03 20);
+  --primary: oklch(0.42 0.12 22);
+  --primary-foreground: oklch(0.98 0.01 75);
+  --secondary: oklch(0.93 0.025 60);
+  --secondary-foreground: oklch(0.3 0.06 22);
+  --muted: oklch(0.94 0.015 70);
+  --muted-foreground: oklch(0.48 0.03 30);
+  --accent: oklch(0.9 0.04 50);
+  --accent-foreground: oklch(0.3 0.08 22);
+  --maroon-deep: oklch(0.27 0.07 20);
+  --gold: oklch(0.74 0.11 75);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
   --border: oklch(0.929 0.013 255.508);
@@ -153,4 +159,18 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
   }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-sans); }
+  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; }
+  section[id] { scroll-margin-top: 5rem; }
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@utility animate-rise { animation: rise 0.8s cubic-bezier(.2,.7,.2,1) both; }
+@utility portrait-ring {
+  background: radial-gradient(circle at 30% 20%, var(--accent), var(--secondary) 60%);
+  box-shadow: 0 30px 60px -25px color-mix(in oklab, var(--primary) 45%, transparent);
 }
