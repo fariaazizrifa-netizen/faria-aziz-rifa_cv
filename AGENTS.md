@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Authentication
+- Keep the portfolio public; account entry and password recovery are public routes, with Cloud Auth validating credentials.
+- Keep one identity-transition listener in the shared AuthProvider to update navigation without competing subscriptions.
+- Use Cloud Auth accounts without a separate profile table until extra profile fields are requested, avoiding unnecessary stored personal data.

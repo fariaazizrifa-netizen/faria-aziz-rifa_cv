@@ -1,20 +1,47 @@
-import { useEffect, useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { Link, useNavigate, useRouter } from "@tanstack/react-router";
+import { useQueryClient } from "@tanstack/react-query";
 import type { User } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
+import { Button } from "@/components/ui/button";
+import { toast } from "sonner";
 
-export function AuthButton() {
+const AuthContext = createContext<User | null>(null);
+export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
+  const router = useRouter();
+  const queryClient = useQueryClient();
   useEffect(() => {
-    supabase.auth.getUser().then(({ data }) => setUser(data.user));
-    const { data } = supabase.auth.onAuthStateChange((_e, s) => setUser(s?.user ?? null));
-    return () => data.subscription.unsubscribe();
-  }, []);
-  const cls = "rounded-full border border-border px-4 py-2 text-sm font-medium text-foreground transition hover:border-primary hover:text-primary";
-  if (!user) return <Link to="/auth" className={cls}>Sign in</Link>;
-  return (
-    <button className={cls} onClick={() => supabase.auth.signOut()} title={user.email ?? undefined}>
-      Sign out
-    </button>
-  );
+    let active = true;
+    let changed = false;
+    const { data } = supabase.auth.onAuthStateChange((event, session) => {
+      changed = true;
+      setUser(session?.user ?? null);
+      if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
+      void router.invalidate();
+      if (event !== "SIGNED_OUT") void queryClient.invalidateQueries();
+    });
+    void supabase.auth.getUser().then(({ data }) => {
+      if (active && !changed) setUser(data.user);
+    });
+    return () => { active = false; data.subscription.unsubscribe(); };
+  }, [router, queryClient]);
+  return <AuthContext.Provider value={user}>{children}</AuthContext.Provider>;
+}
+export function AuthButton() {
+  const user = useContext(AuthContext);
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const [busy, setBusy] = useState(false);
+  async function signOut() {
+    setBusy(true);
+    await queryClient.cancelQueries();
+    queryClient.clear();
+    const { error } = await supabase.auth.signOut();
+    setBusy(false);
+    if (error) { toast.error(error.message); return; }
+    await navigate({ to: "/auth", replace: true });
+  }
+  if (!user) return <Button asChild variant="outline"><Link to="/auth">Sign in</Link></Button>;
+  return <Button variant="outline" disabled={busy} onClick={signOut} title={user.email}>{busy ? "Signing out…" : "Sign out"}</Button>;
 }

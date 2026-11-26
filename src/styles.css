@@ -174,3 +174,10 @@
   background: radial-gradient(circle at 30% 20%, var(--accent), var(--secondary) 60%);
   box-shadow: 0 30px 60px -25px color-mix(in oklab, var(--primary) 45%, transparent);
 }
+
+/* Provider branding remains independent of portfolio brand colors. */
+:root { --google-auth-bg: oklch(1 0 0); --google-auth-text: oklch(0.239 0 0); --google-auth-border: oklch(0.563 0.005 157); --google-auth-hover: oklch(0.961 0 0); }
+.dark { --google-auth-bg: oklch(0.188 0.002 286); --google-auth-text: oklch(0.917 0.004 157); --google-auth-border: oklch(0.651 0.005 157); --google-auth-hover: oklch(0.25 0.002 286); }
+.google-auth-button { background: var(--google-auth-bg); color: var(--google-auth-text); border-color: var(--google-auth-border); }
+.google-auth-button:hover { background: var(--google-auth-hover); color: var(--google-auth-text); }
+.google-auth-button svg { width: 18px; height: 18px; }
