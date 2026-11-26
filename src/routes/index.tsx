@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Download, Mail, Phone, MapPin, Linkedin, Menu, X, GraduationCap, Briefcase, Users, Award, Languages } from "lucide-react";
+import { AuthButton } from "@/components/AuthButton";
 import portrait from "@/assets/faria-portrait.png.asset.json";
 import { education, experience, activities, skills, certifications, languages, contact } from "@/lib/cv";
 
@@ -81,9 +82,12 @@ function Index() {
           <a href={CV_HREF} download className="hidden items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition hover:bg-maroon-deep lg:inline-flex">
             <Download className="h-4 w-4" aria-hidden /> Download CV
           </a>
+          <div className="flex items-center gap-3">
+          <AuthButton />
           <button className="lg:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>
             {open ? <X /> : <Menu />}
           </button>
+          </div>
         </nav>
         {open && (
           <ul className="space-y-1 border-t border-border px-5 py-4 lg:hidden">
