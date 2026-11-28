@@ -128,7 +128,7 @@ function Index() {
               </a>
             </div>
           </div>
-          <div className="animate-rise order-first mx-auto w-full max-w-56 md:order-none md:max-w-sm md:[animation-delay:150ms]">
+          <div className="animate-rise mx-auto w-full max-w-56 pb-4 md:max-w-sm md:pb-0 md:[animation-delay:150ms]">
             <div className="portrait-ring relative aspect-square overflow-hidden rounded-[2rem]">
               <img src={portrait.url} alt="Portrait of Faria Aziz Rifa" className="h-full w-full object-cover" width={500} height={500} />
             </div>
