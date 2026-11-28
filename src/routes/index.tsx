@@ -106,7 +106,7 @@ function Index() {
       </header>
 
       <main id="main">
-        <section id="top" className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 md:grid-cols-[1.2fr_1fr] md:py-24">
+        <section id="top" className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-8 md:grid-cols-[1.2fr_1fr] md:gap-12 md:py-24">
           <div className="animate-rise">
             <p className="text-sm font-medium uppercase tracking-[0.25em] text-primary">BBA Graduate · MIS</p>
             <h1 className="mt-4 text-5xl leading-[1.05] text-foreground md:text-7xl">
@@ -128,7 +128,7 @@ function Index() {
               </a>
             </div>
           </div>
-          <div className="animate-rise mx-auto w-full max-w-sm [animation-delay:150ms]">
+          <div className="animate-rise order-first mx-auto w-full max-w-56 md:order-none md:max-w-sm md:[animation-delay:150ms]">
             <div className="portrait-ring relative aspect-square overflow-hidden rounded-[2rem]">
               <img src={portrait.url} alt="Portrait of Faria Aziz Rifa" className="h-full w-full object-cover" width={500} height={500} />
             </div>
